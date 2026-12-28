@@ -1,746 +1,795 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>Shekh Sharfuddin Ahmed Karib | Web Developer</title>
+  <title>Shekh Sharfuddin Ahmed Karib — Full-Stack Web Developer</title>
 
-  <meta name="description" content="Portfolio of Shekh Sharfuddin Ahmed Karib, a junior full-stack web developer building practical web applications with React, Django, Django REST Framework, and PostgreSQL." />
-  <meta name="keywords" content="Shekh Sharfuddin Ahmed Karib, Full Stack Developer, React Developer, Django Developer, DRF Developer, PostgreSQL, Web Developer Bangladesh" />
+  <meta
+    name="description"
+    content="Portfolio of Shekh Sharfuddin Ahmed Karib, a junior full-stack web developer building React, Django REST Framework, and PostgreSQL web applications."
+  />
+  <meta
+    name="keywords"
+    content="Shekh Sharfuddin Ahmed Karib, Full Stack Developer, React Developer, Django Developer, DRF Developer, PostgreSQL, Web Developer Bangladesh"
+  />
   <meta name="author" content="Shekh Sharfuddin Ahmed Karib" />
 
   <link rel="canonical" href="https://karib19.github.io/portfolio/" />
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Shekh Sharfuddin Ahmed Karib | Junior Full-Stack Web Developer" />
-  <meta property="og:description" content="Junior full-stack web developer focused on React, Django, DRF, and PostgreSQL." />
+  <meta property="og:title" content="Shekh Sharfuddin Ahmed Karib — Full-Stack Web Developer" />
+  <meta
+    property="og:description"
+    content="Junior full-stack developer building complete web applications with React, Django REST Framework, and PostgreSQL."
+  />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://karib19.github.io/portfolio/" />
   <meta property="og:image" content="https://karib19.github.io/portfolio/Images/picture.jpeg" />
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Shekh Sharfuddin Ahmed Karib | Junior Full-Stack Web Developer" />
-  <meta name="twitter:description" content="Portfolio of Shekh Sharfuddin Ahmed Karib, a junior full-stack web developer." />
+  <meta name="twitter:title" content="Shekh Sharfuddin Ahmed Karib — Full-Stack Web Developer" />
+  <meta
+    name="twitter:description"
+    content="Portfolio of Shekh Sharfuddin Ahmed Karib, a junior full-stack web developer."
+  />
   <meta name="twitter:image" content="https://karib19.github.io/portfolio/Images/picture.jpeg" />
 
   <!-- Favicon -->
   <link
     rel="icon"
     type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23090d0c'/%3E%3Ctext x='50' y='62' text-anchor='middle' font-family='Arial' font-size='42' font-weight='800' fill='%2354e39a'%3ESK%3C/text%3E%3C/svg%3E"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23181614'/%3E%3Ctext x='50' y='64' text-anchor='middle' font-family='Georgia, serif' font-style='italic' font-size='44' font-weight='700' fill='%23f6f3ee'%3ESK%3C/text%3E%3C/svg%3E"
   />
 
-  <!-- Fonts -->
+  <!-- Set theme before first paint to avoid flash -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("portfolio-theme");
+        var theme = saved === "dark" || saved === "light" ? saved : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+        document.documentElement.classList.toggle("dark", theme === "dark");
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Fonts: Instrument Serif (display) + Inter (UI/body) + JetBrains Mono (indices/meta) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet"
   />
 
-  <!-- Font Awesome -->
-  <script src="https://kit.fontawesome.com/49d12d7293.js" crossorigin="anonymous"></script>
-
   <!-- EmailJS -->
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
 
-  <!-- Main CSS -->
+  <!-- Main Stylesheet -->
   <link rel="stylesheet" href="css/input.css" />
 </head>
 
 <body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
 
-  <!-- INTRO LOADER -->
-  <div
-    class="intro-loader"
-    id="intro-loader"
-    aria-label="Loading portfolio"
-  >
-    <div class="intro-logo">
-      SK<span>.</span>
-    </div>
-  </div>
-
-  <!-- NAVBAR -->
-  <header class="navbar">
+  <!-- NAVIGATION -->
+  <header class="navbar" id="navbar">
     <div class="container navbar-inner">
-
-      <a
-        href="#home"
-        class="logo"
-        aria-label="Shekh Sharfuddin Ahmed Karib home"
-      >
-        SK<span>.</span>
+      <a href="#home" class="brand" aria-label="Shekh Sharfuddin Ahmed Karib — Home">
+        <span class="brand-mark">SK</span><span class="brand-dot">.</span>
       </a>
 
-      <nav class="nav-links" aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#process">Process</a>
-        <a href="#contact">Contact</a>
+      <nav class="nav-links" id="primary-nav" aria-label="Main navigation">
+        <a href="#projects" data-nav-link>Work</a>
+        <a href="#about" data-nav-link>About</a>
+        <a href="#skills" data-nav-link>Stack</a>
+        <a href="#process" data-nav-link>Process</a>
+        <a href="#contact" data-nav-link>Contact</a>
+        <a
+          href="Karib_CV_with_photo.pdf"
+          class="nav-mobile-resume"
+          download
+        >
+          Resume (PDF) <span aria-hidden="true">&#8595;</span>
+        </a>
       </nav>
 
       <div class="nav-actions">
+        <button
+          type="button"
+          class="icon-button"
+          id="theme-toggle"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+          title="Toggle color theme"
+        >
+          <svg class="icon-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
 
         <a
-          href="https://github.com/karib19"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="icon-link"
-          aria-label="GitHub"
+          href="Karib_CV_with_photo.pdf"
+          class="btn btn-primary btn-sm nav-resume"
+          id="nav-resume-btn"
+          download
         >
-          <i class="fa-brands fa-github"></i>
+          <span>Resume</span>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
         </a>
 
         <button
           type="button"
-          class="theme-toggle"
-          id="theme-toggle"
-          aria-label="Switch to light mode"
-          aria-pressed="false"
-        >
-          <i class="fas fa-moon"></i>
-        </button>
-
-        <a href="Karib_CV_with_photo.pdf" class="btn btn-primary" download>
-          <i class="fa-solid fa-download"></i>
-          Resume
-        </a>
-
-        <button
-          type="button"
-          class="menu-button"
-          aria-label="Open navigation"
+          class="icon-button menu-button"
+          id="menu-button"
+          aria-label="Open navigation menu"
+          aria-controls="primary-nav"
           aria-expanded="false"
         >
-          <i class="fa-solid fa-bars"></i>
+          <svg class="icon-menu" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
         </button>
-
       </div>
     </div>
   </header>
 
-  <main>
-
+  <main id="main-content">
     <!-- HERO -->
     <section id="home" class="hero">
-      <div class="container hero-grid">
+      <div class="container">
+        <div class="hero-layout">
+          <div class="hero-content">
+            <p class="hero-kicker">
+              Shekh Sharfuddin Ahmed Karib <span aria-hidden="true">&middot;</span> Kurigram, Bangladesh
+            </p>
 
-        <div class="hero-content">
+            <h1 class="hero-title">
+              Full-stack web apps built with React &amp; <em>Django.</em>
+            </h1>
 
-          <div class="eyebrow">
-            Available for opportunities
+            <p class="hero-description">
+              Junior full-stack developer shipping complete, deployed applications — from
+              JWT-secured Django REST APIs and PostgreSQL schemas to responsive, thoughtful
+              React interfaces.
+            </p>
+
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-primary" id="hero-work-btn">
+                <span>View selected work</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19" />
+                  <polyline points="19 12 12 19 5 12" />
+                </svg>
+              </a>
+              <a href="#contact" class="btn btn-secondary" id="hero-contact-btn">
+                Get in touch
+              </a>
+              <a
+                href="https://github.com/karib19"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-link hero-social-link"
+                id="hero-github-link"
+              >
+                GitHub <span aria-hidden="true">&#8599;</span>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/shekh-sharfuddin-ahmed-karib"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-link hero-social-link"
+                id="hero-linkedin-link"
+              >
+                LinkedIn <span aria-hidden="true">&#8599;</span>
+              </a>
+            </div>
           </div>
 
-          <h1>
-            Building practical web applications
-            with
-            <span class="accent">React &amp; Django.</span>
-          </h1>
+          <figure class="hero-portrait">
+            <div class="portrait-frame">
+              <img
+                src="Images/picture.jpeg"
+                alt="Portrait of Shekh Sharfuddin Ahmed Karib"
+                width="841"
+                height="1280"
+                fetchpriority="high"
+              />
+            </div>
+            <figcaption class="portrait-caption">
+              <span>Full-Stack Developer</span>
+              <span class="caption-meta">React &middot; DRF &middot; PostgreSQL</span>
+            </figcaption>
+          </figure>
+        </div>
 
-          <p class="hero-description">
-            I am a junior full-stack web developer focused on
-            building useful, responsive, and maintainable web
-            applications with modern frontend and backend
-            technologies.
-          </p>
+        <dl class="hero-facts" aria-label="Portfolio highlights">
+          <div class="hero-fact">
+            <dt>Live Projects</dt>
+            <dd><span data-project-count>5</span> deployed apps</dd>
+          </div>
+          <div class="hero-fact">
+            <dt>API Craft</dt>
+            <dd>30+ REST endpoints in BlogSphere</dd>
+          </div>
+          <div class="hero-fact">
+            <dt>Certification</dt>
+            <dd>Ostad Full-Stack (Python &amp; React)</dd>
+          </div>
+          <div class="hero-fact">
+            <dt>Availability</dt>
+            <dd>Open to junior &amp; internship roles</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
 
-          <div class="hero-buttons">
+    <!-- SELECTED WORK -->
+    <section id="projects" class="section projects-section">
+      <div class="container">
+        <div class="section-header section-header-split reveal">
+          <div>
+            <p class="section-label">Selected Work</p>
+            <h2 class="section-title">
+              Shipped projects, built <em>end to end.</em>
+            </h2>
+            <p class="section-copy">
+              A mix of full-stack platforms and focused frontend builds. Open any project for
+              its engineering highlights, architecture details, and live demo.
+            </p>
+          </div>
 
-            <a href="#projects" class="btn btn-primary">
-              View Projects
-              <i class="fa-solid fa-arrow-right"></i>
-            </a>
-
-            <a
-              href="#contact"
-              class="btn btn-secondary"
+          <div
+            class="filter-bar"
+            role="tablist"
+            aria-label="Filter projects by type"
+          >
+            <button
+              type="button"
+              class="filter-btn active"
+              role="tab"
+              aria-selected="true"
+              data-filter="all"
+              id="filter-all"
             >
-              Contact Me
-            </a>
-
-          </div>
-
-          <div class="hero-tech">
-            <span class="tech-pill">React</span>
-            <span class="tech-pill">Django</span>
-            <span class="tech-pill">Django REST Framework</span>
-            <span class="tech-pill">PostgreSQL</span>
-          </div>
-
-        </div>
-
-        <!-- CODE CARD -->
-        <div class="code-card">
-
-          <div class="code-top">
-            <span class="code-dot"></span>
-            <span class="code-dot"></span>
-            <span class="code-dot"></span>
-
-            <span class="code-file" id="codeFile">
-              Web Developer.js
-            </span>
-          </div>
-
-          <div class="code-body" id="codeBody">
-
-            <div class="code-slide active">
-              <div>
-                <span class="dim">01</span>
-                <span class="white">const</span>
-                developer =
-                <span class="green">{</span>
-              </div>
-
-              <div>
-                <span class="dim">02</span>
-                &nbsp; name:
-                <span class="green">"Shekh Sharfuddin Ahmed Karib"</span>,
-              </div>
-
-              <div>
-                <span class="dim">03</span>
-                &nbsp; role:
-                <span class="green">"Full-Stack Web Developer"</span>,
-              </div>
-
-              <div>
-                <span class="dim">04</span>
-                &nbsp; frontend:
-                <span class="green">["React", "Tailwind"]</span>,
-              </div>
-
-              <div>
-                <span class="dim">05</span>
-                &nbsp; backend:
-                <span class="green">["Django", "DRF"]</span>,
-              </div>
-
-              <div>
-                <span class="dim">06</span>
-                &nbsp; database:
-                <span class="green">"PostgreSQL"</span>
-              </div>
-
-              <div>
-                <span class="dim">07</span>
-                <span class="green">};</span>
-              </div>
-            </div>
-
-            <div class="code-slide">
-              <div>
-                <span class="dim">01</span>
-                <span class="white">class</span>
-                Developer:
-              </div>
-
-              <div>
-                <span class="dim">02</span>
-                &nbsp; framework =
-                <span class="green">"Django"</span>
-              </div>
-
-              <div>
-                <span class="dim">03</span>
-                &nbsp; api =
-                <span class="green">"Django REST Framework"</span>
-              </div>
-
-              <div>
-                <span class="dim">04</span>
-                &nbsp; database =
-                <span class="green">"PostgreSQL"</span>
-              </div>
-
-              <div>
-                <span class="dim">05</span>
-                &nbsp; authentication =
-                <span class="green">"JWT"</span>
-              </div>
-
-              <div>
-                <span class="dim">06</span>
-                &nbsp; build_api();
-              </div>
-            </div>
-
-            <div class="code-slide">
-              <div>
-                <span class="dim">01</span>
-                <span class="white">const</span>
-                app =
-                <span class="green">&lt;ReactApp /&gt;</span>
-              </div>
-
-              <div>
-                <span class="dim">02</span>
-                &nbsp;
-              </div>
-
-              <div>
-                <span class="dim">03</span>
-                app.features =
-              </div>
-
-              <div>
-                <span class="dim">04</span>
-                &nbsp; [
-                <span class="green">"Responsive UI"</span>,
-              </div>
-
-              <div>
-                <span class="dim">05</span>
-                &nbsp;&nbsp;
-                <span class="green">"REST API"</span>,
-              </div>
-
-              <div>
-                <span class="dim">06</span>
-                &nbsp;&nbsp;
-                <span class="green">"Authentication"</span>
-              </div>
-
-              <div>
-                <span class="dim">07</span>
-                &nbsp; ];
-              </div>
-            </div>
-
+              All <span class="filter-count" data-count-all>5</span>
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              role="tab"
+              aria-selected="false"
+              data-filter="Full Stack"
+              id="filter-fullstack"
+            >
+              Full Stack <span class="filter-count" data-count-fullstack>3</span>
+            </button>
+            <button
+              type="button"
+              class="filter-btn"
+              role="tab"
+              aria-selected="false"
+              data-filter="Frontend"
+              id="filter-frontend"
+            >
+              Frontend <span class="filter-count" data-count-frontend>2</span>
+            </button>
           </div>
         </div>
 
+        <div class="projects-list" id="projects-list" aria-live="polite"></div>
       </div>
     </section>
 
-    <!-- ABOUT -->
-    <section id="about" class="section">
+    <!-- ABOUT & CREDENTIALS -->
+    <section id="about" class="section about-section">
       <div class="container">
+        <div class="about-layout">
+          <div class="about-narrative reveal">
+            <p class="section-label">About</p>
+            <h2 class="section-title">
+              Thoughtful systems, <em>reliable</em> interfaces.
+            </h2>
 
-        <p class="section-label reveal">About</p>
+            <div class="about-body">
+              <p>
+                I'm a junior full-stack developer focused on building web applications that feel
+                calm on the surface and stay well-structured underneath. I enjoy the full path —
+                designing relational PostgreSQL models, enforcing secure JWT authentication,
+                writing clean Django REST endpoints, and bringing them together in React.
+              </p>
+              <p>
+                Across five deployed projects, I've tackled real engineering details like
+                eliminating N+1 queries, rate-limiting and sanitizing user input, supporting
+                bilingual English and Bangla interfaces, and building role-based access control
+                for students and instructors.
+              </p>
+              <p>
+                I'm currently looking for a junior developer role or internship where I can
+                contribute to production software, learn from experienced engineers, and keep
+                sharpening my craft.
+              </p>
+            </div>
 
-        <h2 class="section-title reveal">
-          A developer focused on building useful things.
-        </h2>
-
-        <p class="section-copy reveal">
-          I enjoy turning ideas into practical web applications
-          with clean interfaces, reliable APIs, and structured
-          backend systems.
-        </p>
-
-        <div class="about-grid">
-
-          <div class="about-card reveal">
-            <img
-              src="Images/picture.jpeg"
-              alt="Shekh Sharfuddin Ahmed Karib"
-              loading="lazy"
-            />
+            <div class="about-actions">
+              <a
+                href="Karib_CV_with_photo.pdf"
+                class="btn btn-primary"
+                id="about-resume-btn"
+                download
+              >
+                <span>Download full CV</span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+              </a>
+              <a href="#contact" class="text-link">
+                Start a conversation <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
           </div>
 
-          <div class="about-content">
-
-            <p class="about-text reveal">
-              I am a junior Full-Stack Web Developer with a focus
-              on <strong>React</strong> for frontend development
-              and <strong>Django</strong> with
-              <strong>Django REST Framework</strong> for backend
-              development.
-            </p>
-
-            <p class="about-text reveal">
-              I have worked on projects involving
-              authentication, REST APIs, CRUD operations,
-              PostgreSQL databases, image uploads, search,
-              comments, and responsive user interfaces.
-            </p>
-
-            <p class="about-text reveal">
-              My goal is to continue improving my engineering
-              skills while building applications that solve
-              real problems and provide a good user experience.
-            </p>
-
-            <div class="stats">
-
-              <div class="stat reveal">
-                <strong data-project-count>5</strong>
-                <span>Featured Projects</span>
+          <div class="credentials-ledger reveal" aria-label="Profile and credentials">
+            <div class="ledger-row">
+              <span class="ledger-key">Focus</span>
+              <div class="ledger-value">
+                <strong>Full-Stack Web Engineering</strong>
+                <p>React frontends, Django REST APIs, PostgreSQL databases, JWT auth.</p>
               </div>
+            </div>
 
-              <div class="stat reveal">
-                <strong>React + Django</strong>
-                <span>Core Stack</span>
+            <div class="ledger-row">
+              <span class="ledger-key">Location</span>
+              <div class="ledger-value">
+                <strong>Kurigram, Bangladesh</strong>
+                <p>Available for remote teams, internships, and junior roles.</p>
               </div>
+            </div>
 
-              <div class="stat reveal">
-                <strong>REST API</strong>
-                <span>Backend Focus</span>
+            <div class="ledger-row">
+              <span class="ledger-key">Certification</span>
+              <div class="ledger-value">
+                <strong>Full Stack Web Development with Python, Django &amp; React</strong>
+                <p>Ostad &middot; <span class="mono">Certificate ID: C45138</span></p>
               </div>
+            </div>
 
+            <div class="ledger-row">
+              <span class="ledger-key">Education</span>
+              <div class="ledger-value">
+                <strong>HSC, Humanities &middot; 2025</strong>
+                <p>Nageswari Govt. College (<span class="mono">GPA 3.58</span>)</p>
+                <div class="ledger-sub">
+                  <strong>SSC, Science &middot; 2022</strong>
+                  <p>Nageswari Doyamoyee Pilot Academy (<span class="mono">GPA 5.00</span>)</p>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- PROJECTS -->
-    <section id="projects" class="section projects">
+    <!-- TECHNICAL STACK -->
+    <section id="skills" class="section skills-section">
       <div class="container">
-
-        <p class="section-label reveal">Selected Work</p>
-
-        <h2 class="section-title reveal">
-          Projects built while learning and growing.
-        </h2>
-
-        <p class="section-copy reveal">
-          A selection of full-stack and frontend applications
-          that demonstrate my current development skills.
-        </p>
-
-        <div class="projects-slider">
-
-          <button
-            type="button"
-            class="slider-btn slider-prev"
-            aria-label="Previous projects"
-          >
-            <i class="fa-solid fa-chevron-left"></i>
-          </button>
-
-          <div class="projects-viewport">
-            <div class="project-grid"></div>
-          </div>
-
-          <button
-            type="button"
-            class="slider-btn slider-next"
-            aria-label="Next projects"
-          >
-            <i class="fa-solid fa-chevron-right"></i>
-          </button>
-
+        <div class="section-header reveal">
+          <p class="section-label">Technical Stack</p>
+          <h2 class="section-title">
+            Tools I reach for <em>every day.</em>
+          </h2>
+          <p class="section-copy">
+            Grouped by the layer of the stack they support — from responsive UI components to
+            secure production APIs and deployment.
+          </p>
         </div>
 
-        <div
-          class="slider-controls slider-dots"
-          aria-label="Project groups"
-        ></div>
-
-      </div>
-    </section>
-
-    <!-- SKILLS -->
-    <section id="skills" class="section">
-      <div class="container">
-
-        <p class="section-label reveal">Skills</p>
-
-        <h2 class="section-title reveal">
-          Tools I use to build web applications.
-        </h2>
-
-        <p class="section-copy reveal">
-          My current stack covers frontend interfaces, backend
-          APIs, databases, version control, and development tools.
-        </p>
-
-        <div class="skills-grid">
-
-          <div class="skill-group reveal">
-            <h3>Frontend</h3>
-            <div class="skill-list">
-              <span class="skill">HTML</span>
-              <span class="skill">CSS</span>
-              <span class="skill">JavaScript</span>
-              <span class="skill">React</span>
-              <span class="skill">Redux</span>
-              <span class="skill">Tailwind CSS</span>
+        <div class="stack-matrix reveal">
+          <div class="stack-row">
+            <div class="stack-meta">
+              <span class="stack-index">01</span>
+              <div>
+                <h3>Frontend</h3>
+                <p>Accessible, responsive interfaces and client state.</p>
+              </div>
             </div>
+            <ul class="stack-tags" aria-label="Frontend technologies">
+              <li>React</li>
+              <li>Redux</li>
+              <li>JavaScript (ES6+)</li>
+              <li>Tailwind CSS</li>
+              <li>HTML5</li>
+              <li>CSS3</li>
+              <li>Vite</li>
+              <li>Axios</li>
+              <li>Recharts</li>
+            </ul>
           </div>
 
-          <div class="skill-group reveal">
-            <h3>Backend</h3>
-            <div class="skill-list">
-              <span class="skill">Python</span>
-              <span class="skill">Django</span>
-              <span class="skill">DRF</span>
-              <span class="skill">REST API</span>
-              <span class="skill">JWT</span>
-              <span class="skill">CRUD</span>
+          <div class="stack-row">
+            <div class="stack-meta">
+              <span class="stack-index">02</span>
+              <div>
+                <h3>Backend &amp; API</h3>
+                <p>RESTful services, authentication, and server-side security.</p>
+              </div>
             </div>
+            <ul class="stack-tags" aria-label="Backend technologies">
+              <li>Python</li>
+              <li>Django</li>
+              <li>Django REST Framework</li>
+              <li>REST API Design</li>
+              <li>JWT / SimpleJWT</li>
+              <li>Role-Based Access</li>
+              <li>XSS Sanitization (Bleach)</li>
+            </ul>
           </div>
 
-          <div class="skill-group reveal">
-            <h3>Database</h3>
-            <div class="skill-list">
-              <span class="skill">PostgreSQL</span>
-              <span class="skill">MySQL</span>
-              <span class="skill">Relational Database</span>
+          <div class="stack-row">
+            <div class="stack-meta">
+              <span class="stack-index">03</span>
+              <div>
+                <h3>Data &amp; Media</h3>
+                <p>Relational modeling, query efficiency, and file storage.</p>
+              </div>
             </div>
+            <ul class="stack-tags" aria-label="Database and storage technologies">
+              <li>PostgreSQL</li>
+              <li>Neon</li>
+              <li>MySQL</li>
+              <li>SQLite</li>
+              <li>Cloudinary</li>
+              <li>Query Optimization</li>
+            </ul>
           </div>
 
-          <div class="skill-group reveal">
-            <h3>Tools</h3>
-            <div class="skill-list">
-              <span class="skill">Git</span>
-              <span class="skill">GitHub</span>
-              <span class="skill">VS Code</span>
-              <span class="skill">PyCharm</span>
-              <span class="skill">XAMPP</span>
-              <span class="skill">Deployment</span>
+          <div class="stack-row">
+            <div class="stack-meta">
+              <span class="stack-index">04</span>
+              <div>
+                <h3>Tools &amp; Deploy</h3>
+                <p>Version control, API verification, and live hosting.</p>
+              </div>
             </div>
+            <ul class="stack-tags" aria-label="Tools and deployment platforms">
+              <li>Git</li>
+              <li>GitHub</li>
+              <li>Postman</li>
+              <li>Vercel</li>
+              <li>Render</li>
+              <li>Gunicorn</li>
+              <li>WhiteNoise</li>
+              <li>Brevo</li>
+            </ul>
           </div>
-
         </div>
       </div>
     </section>
 
     <!-- PROCESS -->
-    <section id="process" class="section process">
+    <section id="process" class="section process-section">
       <div class="container">
-
-        <p class="section-label reveal">Process</p>
-
-        <h2 class="section-title reveal">
-          How I approach to building a project.
-        </h2>
-
-        <p class="section-copy reveal">
-          I break projects into clear steps so the interface,
-          backend, and final deployment stay manageable.
-        </p>
-
-        <div class="process-grid">
-
-          <div class="process-card reveal">
-            <span class="process-number">01</span>
-            <h3>Understand</h3>
-            <p>
-              Understand the requirements, users, features,
-              data, and overall project structure before coding.
-            </p>
-          </div>
-
-          <div class="process-card reveal">
-            <span class="process-number">02</span>
-            <h3>Build</h3>
-            <p>
-              Build the frontend and backend step by step,
-              keeping components, APIs, and database logic organized.
-            </p>
-          </div>
-
-          <div class="process-card reveal">
-            <span class="process-number">03</span>
-            <h3>Test</h3>
-            <p>
-              Test features, API responses, authentication,
-              responsive layouts, and common user flows.
-            </p>
-          </div>
-
-          <div class="process-card reveal">
-            <span class="process-number">04</span>
-            <h3>Deploy</h3>
-            <p>
-              Prepare the application for deployment and verify
-              that the production frontend and backend work together.
-            </p>
-          </div>
-
+        <div class="section-header reveal">
+          <p class="section-label">Process</p>
+          <h2 class="section-title">
+            How I take an idea to <em>production.</em>
+          </h2>
+          <p class="section-copy">
+            A repeatable four-step workflow that keeps scope clear, APIs predictable, and
+            shipping straightforward.
+          </p>
         </div>
+
+        <ol class="process-grid">
+          <li class="process-step reveal">
+            <span class="process-num">01</span>
+            <h3>Understand &amp; Model</h3>
+            <p>
+              Map out core user flows, permissions, and relational database tables before
+              writing the first component.
+            </p>
+          </li>
+
+          <li class="process-step reveal">
+            <span class="process-num">02</span>
+            <h3>Build API &amp; UI</h3>
+            <p>
+              Ship organized Django REST endpoints alongside modular React components so data
+              contracts stay clean end to end.
+            </p>
+          </li>
+
+          <li class="process-step reveal">
+            <span class="process-num">03</span>
+            <h3>Test &amp; Harden</h3>
+            <p>
+              Verify auth flows, permissions, edge cases, API payloads, and responsive layouts
+              across desktop and mobile screens.
+            </p>
+          </li>
+
+          <li class="process-step reveal">
+            <span class="process-num">04</span>
+            <h3>Deploy &amp; Verify</h3>
+            <p>
+              Configure environment secrets, static assets, CORS, and live monitoring across
+              Vercel, Render, and Neon.
+            </p>
+          </li>
+        </ol>
       </div>
     </section>
 
+    <!-- CONTACT -->
+    <section id="contact" class="section contact-section">
+      <div class="container">
+        <div class="contact-layout">
+          <div class="contact-intro reveal">
+            <p class="section-label">Contact</p>
+            <h2 class="section-title">
+              Have a role or project in mind? <em>Let's talk.</em>
+            </h2>
+            <p class="section-copy">
+              I'm open to junior full-stack roles, internships, and collaborative web
+              projects. Reach out directly by email or send a note using the form.
+            </p>
 
-<!-- CONTACT -->
-<section id="contact" class="section contact-section">
-  <div class="container">
+            <div class="contact-email-card">
+              <div class="contact-email-meta">
+                <span class="contact-channel-label">Direct email</span>
+                <a href="mailto:prokarib@gmail.com" class="contact-email-link" id="direct-email-link">
+                  prokarib@gmail.com
+                </a>
+              </div>
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm copy-btn"
+                id="copy-email-btn"
+                data-email="prokarib@gmail.com"
+                aria-label="Copy email address"
+              >
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                </svg>
+                <span data-copy-label>Copy</span>
+              </button>
+            </div>
 
-    <div class="section-heading reveal">
-      <p class="section-label">CONTACT</p>
-      <h2 class="section-title">Let's work together.</h2>
-      <p class="section-copy">
-        Have a project, an opportunity, or a question?
-        I'd be happy to hear from you.
-      </p>
-    </div>
+            <div class="contact-links">
+              <a
+                href="https://github.com/karib19"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-link-row"
+              >
+                <span>GitHub</span>
+                <span class="contact-link-value">github.com/karib19 <span aria-hidden="true">&#8599;</span></span>
+              </a>
+              <a
+                href="https://www.linkedin.com/in/shekh-sharfuddin-ahmed-karib"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="contact-link-row"
+              >
+                <span>LinkedIn</span>
+                <span class="contact-link-value">shekh-sharfuddin-ahmed-karib <span aria-hidden="true">&#8599;</span></span>
+              </a>
+              <a
+                href="Karib_CV_with_photo.pdf"
+                class="contact-link-row"
+                download
+              >
+                <span>Resume</span>
+                <span class="contact-link-value">Karib_CV_with_photo.pdf <span aria-hidden="true">&#8595;</span></span>
+              </a>
+            </div>
+          </div>
 
-    <div class="contact-box">
+          <form id="contact-form" class="contact-form reveal" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="from_name">Name</label>
+                <input
+                  type="text"
+                  id="from_name"
+                  name="from_name"
+                  placeholder="Your name"
+                  autocomplete="name"
+                  required
+                />
+              </div>
 
-      <div class="contact-intro">
-        <h3>Get in touch</h3>
-        <p>
-          I'm open to junior developer opportunities,
-          freelance projects, and collaborations.
-          Feel free to reach out through any of the
-          following channels.
-        </p>
+              <div class="form-group">
+                <label for="from_email">Email</label>
+                <input
+                  type="email"
+                  id="from_email"
+                  name="from_email"
+                  placeholder="you@company.com"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+            </div>
 
-        <div class="contact-info-list">
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input
+                type="text"
+                id="subject"
+                name="subject"
+                placeholder="Junior Developer Role, Project Collaboration, ..."
+                required
+              />
+            </div>
 
-          <a href="mailto:prokarib@gmail.com" class="contact-info">
-            <span class="contact-info-icon">
-              <i class="fa-solid fa-envelope"></i>
-            </span>
-            <span>
-              <small>Email</small>
-              <strong>prokarib@gmail.com</strong>
-            </span>
-          </a>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                placeholder="Tell me a bit about the team, role, or project..."
+                required
+              ></textarea>
+            </div>
 
-          <a href="https://github.com/karib19"
-             target="_blank" rel="noopener noreferrer"
-             class="contact-info">
-            <span class="contact-info-icon">
-              <i class="fa-brands fa-github"></i>
-            </span>
-            <span>
-              <small>GitHub</small>
-              <strong>github.com/karib19</strong>
-            </span>
-          </a>
+            <div class="form-footer">
+              <button
+                type="submit"
+                class="btn btn-primary"
+                id="contact-submit"
+              >
+                <span>Send message</span>
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="22" y1="2" x2="11" y2="13" />
+                  <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                </svg>
+              </button>
+              <span class="form-hint">Typically replies within 24 hours.</span>
+            </div>
 
-          <a href="https://www.linkedin.com/in/shekh-sharfuddin-ahmed-karib"
-             target="_blank" rel="noopener noreferrer"
-             class="contact-info">
-            <span class="contact-info-icon">
-              <i class="fa-brands fa-linkedin-in"></i>
-            </span>
-            <span>
-              <small>LinkedIn</small>
-              <strong>LinkedIn Profile</strong>
-            </span>
-          </a>
-
-          <a href="Karib_CV_with_photo.pdf" class="contact-info" download>
-            <span class="contact-info-icon">
-              <i class="fa-solid fa-file-arrow-down"></i>
-            </span>
-            <span>
-              <small>Resume</small>
-              <strong>Download CV</strong>
-            </span>
-          </a>
-
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
         </div>
       </div>
-
-<form id="contact-form" class="contact-form">
-
-  <h3>Send me a message</h3>
-
-  <div class="form-group">
-    <label for="from_name">Your Name</label>
-    <input
-      type="text"
-      id="from_name"
-      name="from_name"
-      placeholder="Enter your name"
-      autocomplete="name"
-      required
-    />
-  </div>
-
-  <div class="form-group">
-    <label for="from_email">Email Address</label>
-    <input
-      type="email"
-      id="from_email"
-      name="from_email"
-      placeholder="you@example.com"
-      autocomplete="email"
-      required
-    />
-  </div>
-
-  <div class="form-group">
-    <label for="subject">Subject</label>
-    <input
-      type="text"
-      id="subject"
-      name="subject"
-      placeholder="What is this message about?"
-      required
-    />
-  </div>
-
-  <div class="form-group">
-    <label for="message">Your Message</label>
-    <textarea
-      id="message"
-      name="message"
-      placeholder="Tell me about your project or opportunity..."
-      required
-    ></textarea>
-  </div>
-
-  <button
-    type="submit"
-    class="btn btn-primary contact-submit"
-    id="contact-submit"
-  >
-    Send Message
-    <i class="fa-solid fa-paper-plane"></i>
-  </button>
-
-  <p class="form-status" id="form-status" aria-live="polite"></p>
-
-</form>
-
-    </div>
-  </div>
-</section>
-
+    </section>
+  </main>
 
   <!-- FOOTER -->
   <footer class="footer">
     <div class="container footer-inner">
-
-      <p>
-        © <span id="year"></span>
-        Shekh Sharfuddin Ahmed Karib.
-        All rights reserved.
-      </p>
-
-      <div class="footer-links">
-
-        <a
-          href="https://github.com/karib19"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="GitHub"
-        >
-          <i class="fa-brands fa-github"></i>
+      <div class="footer-brand">
+        <a href="#home" class="brand" aria-label="Back to top">
+          <span class="brand-mark">SK</span><span class="brand-dot">.</span>
         </a>
-
-        <a
-          href="https://www.linkedin.com/in/shekh-sharfuddin-ahmed-karib"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="LinkedIn"
-        >
-          <i class="fa-brands fa-linkedin-in"></i>
-        </a>
-
-        <a href="mailto:prokarib@gmail.com" aria-label="Email">
-          <i class="fa-solid fa-envelope"></i>
-        </a>
-
+        <p class="footer-copy">
+          &copy; <span id="year">2026</span> Shekh Sharfuddin Ahmed Karib.
+        </p>
       </div>
+
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#projects">Work</a>
+        <a href="#about">About</a>
+        <a href="#skills">Stack</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <a href="#home" class="text-link back-to-top" id="back-to-top">
+        Back to top <span aria-hidden="true">&uarr;</span>
+      </a>
     </div>
   </footer>
 
-  <!-- MAIN JAVASCRIPT -->
-  <script src="javascript/index.js"></script>
+  <!-- PROJECT CASE STUDY DRAWER -->
+  <div
+    class="drawer-backdrop"
+    id="project-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="drawer-title"
+    hidden
+  >
+    <div class="drawer-panel" role="document">
+      <div class="drawer-header">
+        <div class="drawer-meta-bar">
+          <span class="drawer-index" id="drawer-index">01 / 05</span>
+          <span class="drawer-type" id="drawer-type">Full Stack</span>
+        </div>
+        <button
+          type="button"
+          class="icon-button drawer-close"
+          id="drawer-close"
+          aria-label="Close project details"
+        >
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
 
+      <div class="drawer-body">
+        <div class="drawer-image-frame">
+          <img id="drawer-image" src="" alt="" />
+        </div>
+
+        <h2 class="drawer-title" id="drawer-title"></h2>
+        <p class="drawer-subtitle" id="drawer-subtitle"></p>
+
+        <div class="drawer-actions">
+          <a
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+            id="drawer-live-link"
+          >
+            <span>Open live demo</span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+          <a
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-secondary"
+            id="drawer-github-link"
+          >
+            <span>View source</span>
+            <span aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
+
+        <div class="drawer-section">
+          <h3>Overview</h3>
+          <p id="drawer-overview"></p>
+        </div>
+
+        <div class="drawer-section">
+          <h3>Engineering highlights</h3>
+          <ul class="drawer-highlights" id="drawer-highlights"></ul>
+        </div>
+
+        <div class="drawer-section">
+          <h3>Tech stack</h3>
+          <ul class="drawer-tags" id="drawer-tags"></ul>
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <button type="button" class="text-link drawer-nav-btn" id="drawer-prev">
+          <span aria-hidden="true">&larr;</span> Previous project
+        </button>
+        <button type="button" class="text-link drawer-nav-btn" id="drawer-next">
+          Next project <span aria-hidden="true">&rarr;</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- MAIN SCRIPT -->
+  <script src="javascript/index.js"></script>
 </body>
 </html>

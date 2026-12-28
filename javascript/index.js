@@ -1,108 +1,578 @@
 document.addEventListener("DOMContentLoaded", () => {
+  /* ========================================================================
+     1. PROJECT DATA (Verified from repository & CV)
+     ======================================================================== */
+  const projects = [
+    {
+      id: "blogsphere",
+      title: "BlogSphere",
+      type: "Full Stack",
+      year: "2026",
+      image: "Images/blog.png",
+      alt: "BlogSphere full-stack blogging platform screenshot showing articles and filters",
+      summary:
+        "A full-stack publishing platform built on 30+ Django REST endpoints with JWT refresh rotation, OTP verification, nested comments, and optimized PostgreSQL queries.",
+      overview:
+        "BlogSphere is an end-to-end blogging platform engineered for both writers and readers. It combines a responsive React frontend with a hardened Django REST Framework backend, covering account verification, content workflows, social engagement, and production query performance.",
+      highlights: [
+        "Built 30+ REST API endpoints with JWT authentication (refresh rotation & token blacklisting), OTP email verification, and Google login.",
+        "Hardened user-generated content with server-side XSS sanitization (Bleach) and rate-limited authentication endpoints.",
+        "Implemented drafts, scheduled posts, nested comments with replies, likes, bookmarks, a follow system, and notifications.",
+        "Eliminated N+1 queries with select_related/prefetch_related and co-located backend and Neon PostgreSQL to lower latency."
+      ],
+      technologies: ["React", "Vite", "Tailwind CSS", "Django REST Framework", "PostgreSQL (Neon)", "Cloudinary", "Brevo"],
+      github: "https://github.com/karib19/Blog-Project",
+      live: "https://blog-project-mu-one.vercel.app/"
+    },
+    {
+      id: "spendly",
+      title: "Spendly — Expense Tracker",
+      type: "Full Stack",
+      year: "2026",
+      image: "Images/spendly.png",
+      alt: "Spendly bilingual personal finance dashboard displaying balances and monthly budgets",
+      summary:
+        "Bilingual (English & Bangla) personal finance app for tracking income, category budgets, and spending insights with Recharts and PWA support.",
+      overview:
+        "Spendly helps users manage everyday finances in either English or Bangla with BDT currency formatting. It tracks income, expenses, and monthly budget limits by category while protecting user financial data with JWT authentication.",
+      highlights: [
+        "Full bilingual interface supporting English and Bangla with dark mode and BDT currency formatting.",
+        "Tracks income, expenses, and category-level budgets with search, filtering, and interactive Recharts visualizations.",
+        "Installable as a Progressive Web App (PWA) for mobile-friendly daily tracking.",
+        "Secured backend API backed by Django REST Framework, JWT auth, and PostgreSQL (Neon)."
+      ],
+      technologies: ["React", "Vite", "Tailwind CSS", "Recharts", "Django REST Framework", "PostgreSQL (Neon)", "JWT"],
+      github: "https://github.com/karib19/spendly",
+      live: "https://spendly-karib20.vercel.app/login"
+    },
+    {
+      id: "lms",
+      title: "Learning Management System",
+      type: "Full Stack",
+      year: "2026",
+      image: "Images/LMS.png",
+      alt: "Learning Management System screenshot displaying available programming courses",
+      summary:
+        "Role-based learning platform for admins, instructors, and students with course creation, enrollment, lesson progress, quizzes, and reviews.",
+      overview:
+        "A full-stack LMS designed around strict role-based permissions. Instructors manage courses and lessons, students enroll and track progress through quizzes, and backend policies enforce who can create content or leave verified reviews.",
+      highlights: [
+        "Three-role architecture supporting Admin, Instructor, and Student workflows from a single API.",
+        "Enforced instructor-only course/lesson creation and enrolled-only reviews directly inside the Django REST API.",
+        "Includes course enrollment, lesson progress tracking, quizzes, and student course reviews.",
+        "Deployed across Vercel (frontend) and Render (Gunicorn + WhiteNoise) with Neon PostgreSQL."
+      ],
+      technologies: ["React", "Vite", "Tailwind CSS", "Django REST Framework", "PostgreSQL (Neon)", "JWT", "Gunicorn", "WhiteNoise"],
+      github: "https://github.com/karib19/LMS_project",
+      live: "https://lms-rosy-alpha-76.vercel.app/"
+    },
+    {
+      id: "task-manager",
+      title: "Task Manager",
+      type: "Frontend",
+      year: "2026",
+      image: "Images/task_manager.png",
+      alt: "Task Manager app interface showing task creation and completion summary",
+      summary:
+        "Lightweight client-side task organizer focused on clarity — add, complete, reopen, and review daily progress with persistent local storage.",
+      overview:
+        "A focused frontend productivity app designed for distraction-free task tracking. Pending items remain visible at the top while completed tasks move neatly below, and all data persists automatically in the browser.",
+      highlights: [
+        "Clean summary metrics for total, completed, and pending tasks updated immediately on every action.",
+        "Automatic persistence using browser localStorage with zero account or backend friction.",
+        "Responsive card layout tuned for fast scanning on both desktop and mobile screens."
+      ],
+      technologies: ["React", "Vite", "Tailwind CSS", "localStorage"],
+      github: "https://github.com/karib19/task_manager_app",
+      live: "https://karib19.github.io/task_manager_app/"
+    },
+    {
+      id: "weather-hub",
+      title: "Weather Hub",
+      type: "Frontend",
+      year: "2026",
+      image: "Images/weather_app.png",
+      alt: "Weather Hub application displaying live weather conditions and air quality for Dhaka",
+      summary:
+        "Real-time weather dashboard displaying current conditions, air quality metrics (PM2.5, PM10, O3), search autocomplete, and 5-day forecasts.",
+      overview:
+        "Weather Hub consumes WeatherAPI via Axios to present atmospheric conditions in a clear, readable layout — combining core weather metrics like humidity, wind speed, UV index, and dew point with particulate air quality data.",
+      highlights: [
+        "City search with location autocomplete and quick recent-search chips.",
+        "Displays current temperature, feels-like reading, humidity, wind, pressure, UV index, visibility, and dew point.",
+        "Includes air quality breakdown (PM2.5, PM10, O3) alongside a 5-day forecast."
+      ],
+      technologies: ["React", "Axios", "WeatherAPI", "JavaScript"],
+      github: "https://github.com/karib19/weather_app-project",
+      live: "https://karib19.github.io/weather_app-project/"
+    }
+  ];
 
-    //  MOBILE NAVIGATION
+  /* ========================================================================
+     2. HELPER UTILITIES
+     ======================================================================== */
+  const escapeHTML = (value) =>
+    String(value).replace(/[&<>"']/g, (char) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]);
 
-  const menuBtn = document.querySelector(".menu-button");
-  const navLinks = document.querySelector(".nav-links");
+  const toastEl = document.getElementById("toast");
+  let toastTimer;
 
-  if (menuBtn && navLinks) {
-    menuBtn.addEventListener("click", () => {
-      const isOpen = navLinks.classList.toggle("open");
-      menuBtn.setAttribute("aria-expanded", String(isOpen));
+  const showToast = (message) => {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.hidden = false;
+    requestAnimationFrame(() => {
+      toastEl.classList.add("is-visible");
     });
 
-    navLinks.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        navLinks.classList.remove("open");
-        menuBtn.setAttribute("aria-expanded", "false");
-      });
-    });
-  }
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toastEl.classList.remove("is-visible");
+      setTimeout(() => {
+        toastEl.hidden = true;
+      }, 250);
+    }, 2600);
+  };
 
-    //  DARK / LIGHT MODE
-
+  /* ========================================================================
+     3. THEME TOGGLE (Light Paper default + Dark Charcoal)
+     ======================================================================== */
   const themeToggle = document.getElementById("theme-toggle");
-  const themeIcon = themeToggle?.querySelector("i");
-
-  const savedTheme = localStorage.getItem("portfolio-theme");
-
-  const prefersDark = window.matchMedia
-    ? window.matchMedia("(prefers-color-scheme: dark)").matches
-    : false;
 
   const applyTheme = (theme) => {
-    document.documentElement.setAttribute("data-theme", theme);
-    document.documentElement.classList.toggle("dark", theme === "dark");
-
-    if (themeIcon) {
-      themeIcon.className =
-        theme === "dark" ? "fas fa-sun" : "fas fa-moon";
-    }
+    const resolved = theme === "dark" ? "dark" : "light";
+    document.documentElement.setAttribute("data-theme", resolved);
+    document.documentElement.classList.toggle("dark", resolved === "dark");
 
     if (themeToggle) {
-      themeToggle.setAttribute(
-        "aria-label",
-        theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
-      );
-
-      themeToggle.setAttribute("aria-pressed", String(theme === "dark"));
+      const nextMode = resolved === "dark" ? "light" : "dark";
+      themeToggle.setAttribute("aria-label", `Switch to ${nextMode} mode`);
+      themeToggle.setAttribute("aria-pressed", String(resolved === "dark"));
     }
   };
 
-  const initialTheme =
-    savedTheme === "dark" || savedTheme === "light"
-      ? savedTheme
-      : prefersDark
-        ? "dark"
-        : "light";
-
+  const initialTheme = document.documentElement.getAttribute("data-theme") || "light";
   applyTheme(initialTheme);
 
   if (themeToggle) {
     themeToggle.addEventListener("click", () => {
-      const currentTheme =
-        document.documentElement.getAttribute("data-theme") || "light";
-
-      const newTheme = currentTheme === "dark" ? "light" : "dark";
-
-      applyTheme(newTheme);
-      localStorage.setItem("portfolio-theme", newTheme);
+      const current = document.documentElement.getAttribute("data-theme") || "light";
+      const next = current === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try {
+        localStorage.setItem("portfolio-theme", next);
+      } catch (e) {}
     });
   }
 
+  /* ========================================================================
+     4. NAVBAR SCROLL STATE, MOBILE MENU & SCROLL-SPY
+     ======================================================================== */
+  const navbar = document.getElementById("navbar");
+  const menuButton = document.getElementById("menu-button");
+  const navLinksContainer = document.getElementById("primary-nav");
+  const navAnchors = Array.from(document.querySelectorAll("[data-nav-link]"));
 
-    //  INTRO LOADER
+  const updateNavbarScroll = () => {
+    if (!navbar) return;
+    navbar.classList.toggle("scrolled", window.scrollY > 12);
+  };
 
-  const introLoader = document.getElementById("intro-loader");
+  updateNavbarScroll();
+  window.addEventListener("scroll", updateNavbarScroll, { passive: true });
 
-  if (introLoader) {
-    const hasVisited = sessionStorage.getItem("portfolio-intro-shown");
+  const closeMobileMenu = () => {
+    if (!navLinksContainer || !menuButton) return;
+    navLinksContainer.classList.remove("open");
+    menuButton.setAttribute("aria-expanded", "false");
+    menuButton.setAttribute("aria-label", "Open navigation menu");
+  };
 
-    if (hasVisited) {
-      introLoader.remove();
-    } else {
-      sessionStorage.setItem("portfolio-intro-shown", "true");
+  if (menuButton && navLinksContainer) {
+    menuButton.addEventListener("click", () => {
+      const isOpen = navLinksContainer.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation menu" : "Open navigation menu"
+      );
+    });
 
-      const hideIntro = () => {
-        setTimeout(() => {
-          introLoader.classList.add("intro-hidden");
+    navLinksContainer.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeMobileMenu);
+    });
 
-          setTimeout(() => {
-            introLoader.remove();
-          }, 700);
-        }, 1200);
-      };
-
-      if (document.readyState === "complete") {
-        hideIntro();
-      } else {
-        window.addEventListener("load", hideIntro, { once: true });
+    document.addEventListener("click", (event) => {
+      if (
+        navLinksContainer.classList.contains("open") &&
+        !navLinksContainer.contains(event.target) &&
+        !menuButton.contains(event.target)
+      ) {
+        closeMobileMenu();
       }
-    }
+    });
+
+    window.addEventListener("resize", () => {
+      if (window.innerWidth > 820) closeMobileMenu();
+    });
   }
 
-    //  EMAILJS CONTACT FORM
+  // Active nav indicator based on scroll position
+  const sections = navAnchors
+    .map((anchor) => document.querySelector(anchor.getAttribute("href")))
+    .filter(Boolean);
 
+  if ("IntersectionObserver" in window && sections.length) {
+    const spyObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const id = entry.target.getAttribute("id");
+          navAnchors.forEach((link) => {
+            link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
+          });
+        });
+      },
+      {
+        rootMargin: "-35% 0px -55% 0px",
+        threshold: 0
+      }
+    );
+
+    sections.forEach((sec) => spyObserver.observe(sec));
+  }
+
+  /* ========================================================================
+     5. PROJECT COUNTS, FILTERING & CASE STUDY RENDERING
+     ======================================================================== */
+  const projectsList = document.getElementById("projects-list");
+  const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
+
+  const projectCountEl = document.querySelector("[data-project-count]");
+  const countAllEl = document.querySelector("[data-count-all]");
+  const countFullStackEl = document.querySelector("[data-count-fullstack]");
+  const countFrontendEl = document.querySelector("[data-count-frontend]");
+
+  const fullStackCount = projects.filter((p) => p.type === "Full Stack").length;
+  const frontendCount = projects.filter((p) => p.type === "Frontend").length;
+
+  if (projectCountEl) projectCountEl.textContent = String(projects.length);
+  if (countAllEl) countAllEl.textContent = String(projects.length);
+  if (countFullStackEl) countFullStackEl.textContent = String(fullStackCount);
+  if (countFrontendEl) countFrontendEl.textContent = String(frontendCount);
+
+  let activeFilter = "all";
+  let lastTriggerEl = null;
+  let activeDrawerIndex = 0;
+
+  const renderProjects = (filter, animate = false) => {
+    if (!projectsList) return;
+
+    const visibleProjects =
+      filter === "all"
+        ? projects
+        : projects.filter((project) => project.type === filter);
+
+    projectsList.innerHTML = visibleProjects
+      .map((project, idx) => {
+        const globalIndex = projects.findIndex((p) => p.id === project.id);
+        const isFeatured =
+          (filter === "all" || filter === "Full Stack") && idx === 0;
+        const numberLabel = String(globalIndex + 1).padStart(2, "0");
+
+        const keyPointsHTML = isFeatured
+          ? `<ul class="project-key-points">
+              ${project.highlights
+                .slice(0, 3)
+                .map((point) => `<li>${escapeHTML(point)}</li>`)
+                .join("")}
+            </ul>`
+          : "";
+
+        const stackTags = project.technologies
+          .slice(0, isFeatured ? 5 : 4)
+          .map((tech) => `<li>${escapeHTML(tech)}</li>`)
+          .join("");
+
+        return `
+          <article
+            class="project-card${isFeatured ? " is-featured" : ""}${animate ? " is-entering" : ""}"
+            style="${animate ? `animation-delay: ${idx * 55}ms` : ""}"
+          >
+            <button
+              type="button"
+              class="project-media"
+              data-open-drawer="${globalIndex}"
+              aria-label="Inspect ${escapeHTML(project.title)} case study"
+            >
+              <img
+                src="${escapeHTML(project.image)}"
+                alt="${escapeHTML(project.alt)}"
+                loading="eager"
+                decoding="async"
+                width="1920"
+                height="1080"
+              />
+            </button>
+
+            <div class="project-body">
+              <div class="project-meta">
+                <span class="project-index">${numberLabel} / ${String(projects.length).padStart(2, "0")}</span>
+                <span class="project-kind">${escapeHTML(project.type)}</span>
+              </div>
+
+              <h3 class="project-title">
+                <button
+                  type="button"
+                  class="project-title-btn"
+                  data-open-drawer="${globalIndex}"
+                >
+                  ${escapeHTML(project.title)}
+                </button>
+              </h3>
+
+              <p class="project-summary">${escapeHTML(project.summary)}</p>
+
+              ${keyPointsHTML}
+
+              <ul class="project-stack" aria-label="Technologies used">
+                ${stackTags}
+              </ul>
+
+              <div class="project-footer">
+                <button
+                  type="button"
+                  class="text-link project-case-btn"
+                  data-open-drawer="${globalIndex}"
+                >
+                  Case study <span aria-hidden="true">&rarr;</span>
+                </button>
+
+                <div class="project-external-links">
+                  <a
+                    href="${escapeHTML(project.github)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-link"
+                  >
+                    Code <span aria-hidden="true">&#8599;</span>
+                  </a>
+                  <a
+                    href="${escapeHTML(project.live)}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-link"
+                  >
+                    Live <span aria-hidden="true">&#8599;</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
+  };
+
+  renderProjects(activeFilter, false);
+
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const nextFilter = button.getAttribute("data-filter") || "all";
+      if (nextFilter === activeFilter) return;
+
+      activeFilter = nextFilter;
+
+      filterButtons.forEach((btn) => {
+        const isCurrent = btn === button;
+        btn.classList.toggle("active", isCurrent);
+        btn.setAttribute("aria-selected", String(isCurrent));
+      });
+
+      renderProjects(activeFilter, true);
+    });
+  });
+
+  /* ========================================================================
+     6. ACCESSIBLE CASE STUDY DRAWER
+     ======================================================================== */
+  const drawerBackdrop = document.getElementById("project-drawer");
+  const drawerCloseBtn = document.getElementById("drawer-close");
+  const drawerPrevBtn = document.getElementById("drawer-prev");
+  const drawerNextBtn = document.getElementById("drawer-next");
+
+  const drawerIndexEl = document.getElementById("drawer-index");
+  const drawerTypeEl = document.getElementById("drawer-type");
+  const drawerImageEl = document.getElementById("drawer-image");
+  const drawerTitleEl = document.getElementById("drawer-title");
+  const drawerSubtitleEl = document.getElementById("drawer-subtitle");
+  const drawerOverviewEl = document.getElementById("drawer-overview");
+  const drawerHighlightsEl = document.getElementById("drawer-highlights");
+  const drawerTagsEl = document.getElementById("drawer-tags");
+  const drawerLiveLink = document.getElementById("drawer-live-link");
+  const drawerGithubLink = document.getElementById("drawer-github-link");
+  const drawerBodyEl = drawerBackdrop?.querySelector(".drawer-body");
+
+  const populateDrawer = (index) => {
+    const safeIndex = ((index % projects.length) + projects.length) % projects.length;
+    activeDrawerIndex = safeIndex;
+    const project = projects[safeIndex];
+
+    if (drawerIndexEl) {
+      drawerIndexEl.textContent = `${String(safeIndex + 1).padStart(2, "0")} / ${String(projects.length).padStart(2, "0")}`;
+    }
+    if (drawerTypeEl) drawerTypeEl.textContent = project.type;
+    if (drawerImageEl) {
+      drawerImageEl.src = project.image;
+      drawerImageEl.alt = project.alt;
+    }
+    if (drawerTitleEl) drawerTitleEl.textContent = project.title;
+    if (drawerSubtitleEl) drawerSubtitleEl.textContent = project.summary;
+    if (drawerOverviewEl) drawerOverviewEl.textContent = project.overview;
+
+    if (drawerHighlightsEl) {
+      drawerHighlightsEl.innerHTML = project.highlights
+        .map((item) => `<li>${escapeHTML(item)}</li>`)
+        .join("");
+    }
+
+    if (drawerTagsEl) {
+      drawerTagsEl.innerHTML = project.technologies
+        .map((tech) => `<li>${escapeHTML(tech)}</li>`)
+        .join("");
+    }
+
+    if (drawerLiveLink) drawerLiveLink.href = project.live;
+    if (drawerGithubLink) drawerGithubLink.href = project.github;
+    if (drawerBodyEl) drawerBodyEl.scrollTop = 0;
+  };
+
+  const openDrawer = (index, triggerEl) => {
+    if (!drawerBackdrop) return;
+    lastTriggerEl = triggerEl || document.activeElement;
+    populateDrawer(index);
+    drawerBackdrop.hidden = false;
+    document.body.classList.add("drawer-open");
+
+    requestAnimationFrame(() => {
+      drawerBackdrop.classList.add("is-open");
+      drawerCloseBtn?.focus();
+    });
+  };
+
+  const closeDrawer = () => {
+    if (!drawerBackdrop || drawerBackdrop.hidden) return;
+    drawerBackdrop.classList.remove("is-open");
+    document.body.classList.remove("drawer-open");
+
+    setTimeout(() => {
+      drawerBackdrop.hidden = true;
+      if (lastTriggerEl && typeof lastTriggerEl.focus === "function") {
+        lastTriggerEl.focus();
+      }
+    }, 260);
+  };
+
+  if (projectsList) {
+    projectsList.addEventListener("click", (event) => {
+      const trigger = event.target.closest("[data-open-drawer]");
+      if (!trigger) return;
+      const idx = Number(trigger.getAttribute("data-open-drawer"));
+      if (Number.isNaN(idx)) return;
+      openDrawer(idx, trigger);
+    });
+  }
+
+  drawerCloseBtn?.addEventListener("click", closeDrawer);
+
+  drawerBackdrop?.addEventListener("click", (event) => {
+    if (event.target === drawerBackdrop) closeDrawer();
+  });
+
+  drawerPrevBtn?.addEventListener("click", () => populateDrawer(activeDrawerIndex - 1));
+  drawerNextBtn?.addEventListener("click", () => populateDrawer(activeDrawerIndex + 1));
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      if (drawerBackdrop && !drawerBackdrop.hidden) {
+        closeDrawer();
+      } else {
+        closeMobileMenu();
+      }
+      return;
+    }
+
+    if (drawerBackdrop && !drawerBackdrop.hidden) {
+      if (event.key === "ArrowLeft") {
+        populateDrawer(activeDrawerIndex - 1);
+      } else if (event.key === "ArrowRight") {
+        populateDrawer(activeDrawerIndex + 1);
+      }
+    }
+  });
+
+  /* ========================================================================
+     7. COPY EMAIL BUTTON
+     ======================================================================== */
+  const copyBtn = document.getElementById("copy-email-btn");
+  const copyLabel = copyBtn?.querySelector("[data-copy-label]");
+  let copyResetTimer;
+
+  if (copyBtn) {
+    copyBtn.addEventListener("click", async () => {
+      const email = copyBtn.getAttribute("data-email") || "prokarib@gmail.com";
+
+      let copied = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(email);
+          copied = true;
+        }
+      } catch (e) {
+        copied = false;
+      }
+
+      if (!copied) {
+        const tempInput = document.createElement("textarea");
+        tempInput.value = email;
+        tempInput.setAttribute("readonly", "");
+        tempInput.style.position = "absolute";
+        tempInput.style.left = "-9999px";
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          copied = document.execCommand("copy");
+        } catch (e) {
+          copied = false;
+        }
+        tempInput.remove();
+      }
+
+      if (copied) {
+        copyBtn.classList.add("is-copied");
+        if (copyLabel) copyLabel.textContent = "Copied";
+        showToast(`Copied ${email} to clipboard`);
+
+        clearTimeout(copyResetTimer);
+        copyResetTimer = setTimeout(() => {
+          copyBtn.classList.remove("is-copied");
+          if (copyLabel) copyLabel.textContent = "Copy";
+        }, 2200);
+      } else {
+        showToast(`Email: ${email}`);
+      }
+    });
+  }
+
+  /* ========================================================================
+     8. CONTACT FORM (EmailJS when configured, graceful mailto fallback)
+     ======================================================================== */
   const contactForm = document.getElementById("contact-form");
   const contactSubmit = document.getElementById("contact-submit");
   const formStatus = document.getElementById("form-status");
@@ -110,33 +580,65 @@ document.addEventListener("DOMContentLoaded", () => {
   const EMAILJS_PUBLIC_KEY = "PUBLIC_KEY";
   const EMAILJS_SERVICE_ID = "SERVICE_ID";
   const EMAILJS_TEMPLATE_ID = "TEMPLATE_ID";
+  const RECIPIENT_EMAIL = "prokarib@gmail.com";
 
-  if (window.emailjs) {
-    window.emailjs.init({
-      publicKey: EMAILJS_PUBLIC_KEY
-    });
+  const isEmailJsConfigured =
+    EMAILJS_PUBLIC_KEY !== "PUBLIC_KEY" &&
+    EMAILJS_SERVICE_ID !== "SERVICE_ID" &&
+    EMAILJS_TEMPLATE_ID !== "TEMPLATE_ID";
+
+  if (window.emailjs && isEmailJsConfigured) {
+    window.emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY });
   }
 
   if (contactForm) {
     contactForm.addEventListener("submit", async (event) => {
       event.preventDefault();
 
-      if (!window.emailjs) {
+      const name = contactForm.from_name.value.trim();
+      const email = contactForm.from_email.value.trim();
+      const subject = contactForm.subject.value.trim();
+      const message = contactForm.message.value.trim();
+
+      if (!name || !email || !subject || !message) {
         if (formStatus) {
-          formStatus.textContent =
-            "Email service is unavailable. Please try again later.";
+          formStatus.textContent = "Please fill in all fields before sending.";
           formStatus.className = "form-status error";
         }
         return;
       }
 
-      const originalButtonHTML = contactSubmit?.innerHTML;
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(email)) {
+        if (formStatus) {
+          formStatus.textContent = "Please enter a valid email address.";
+          formStatus.className = "form-status error";
+        }
+        contactForm.from_email.focus();
+        return;
+      }
 
+      // Graceful fallback when EmailJS keys are still placeholders
+      if (!window.emailjs || !isEmailJsConfigured) {
+        const body = `Hi Karib,\n\n${message}\n\n— ${name} (${email})`;
+        const mailtoUrl =
+          `mailto:${RECIPIENT_EMAIL}` +
+          `?subject=${encodeURIComponent(subject)}` +
+          `&body=${encodeURIComponent(body)}`;
+
+        if (formStatus) {
+          formStatus.className = "form-status success";
+          formStatus.innerHTML =
+            `Your message is ready to send — <a href="${escapeHTML(mailtoUrl)}">open it in your email app</a> or copy <strong>${escapeHTML(RECIPIENT_EMAIL)}</strong>.`;
+        }
+        return;
+      }
+
+      const originalHTML = contactSubmit?.innerHTML;
       if (contactSubmit) {
         contactSubmit.disabled = true;
         contactSubmit.innerHTML = "Sending...";
       }
-
       if (formStatus) {
         formStatus.textContent = "Sending your message...";
         formStatus.className = "form-status";
@@ -150,500 +652,55 @@ document.addEventListener("DOMContentLoaded", () => {
         );
 
         if (formStatus) {
-          formStatus.textContent =
-            "Your message has been sent successfully!";
+          formStatus.textContent = "Thanks! Your message has been sent successfully.";
           formStatus.className = "form-status success";
         }
-
         contactForm.reset();
+        showToast("Message sent successfully");
       } catch (error) {
         console.error("EmailJS error:", error);
-
         if (formStatus) {
-          formStatus.textContent =
-            "Message could not be sent. Please try again.";
+          formStatus.innerHTML =
+            `Could not send automatically. Please email <a href="mailto:${RECIPIENT_EMAIL}">${RECIPIENT_EMAIL}</a> directly.`;
           formStatus.className = "form-status error";
         }
       } finally {
         if (contactSubmit) {
           contactSubmit.disabled = false;
-          contactSubmit.innerHTML =
-            originalButtonHTML || "Send Message";
+          contactSubmit.innerHTML = originalHTML || "Send message";
         }
       }
     });
   }
 
-
-    //  HERO CODE SLIDER
-
-  const codeSlides = document.querySelectorAll(".code-slide");
-  const codeFile = document.getElementById("codeFile");
-
-  if (codeSlides.length && codeFile) {
-    const codeFiles = [
-      "Web Developer.js",
-      "Django.py",
-      "React.jsx"
-    ];
-
-    let codeIndex = 0;
-    let codeTimer;
-
-    const showCodeSlide = (index) => {
-      codeSlides.forEach((slide, slideIndex) => {
-        slide.classList.toggle("active", slideIndex === index);
-      });
-
-      codeFile.style.opacity = "0";
-
-      setTimeout(() => {
-        codeFile.textContent = codeFiles[index] || "Developer.js";
-        codeFile.style.opacity = "1";
-      }, 180);
-    };
-
-    const startCodeSlider = () => {
-      clearInterval(codeTimer);
-
-      codeTimer = setInterval(() => {
-        codeIndex = (codeIndex + 1) % codeSlides.length;
-        showCodeSlide(codeIndex);
-      }, 3500);
-    };
-
-    showCodeSlide(codeIndex);
-    startCodeSlider();
-  }
-
-    //  PROJECT DATA
-
-  const projects = [
-    {
-      title: "BlogSphere",
-      type: "Full Stack",
-      image: "Images/blog.png",
-      alt: "BlogSphere project preview",
-      description:
-        "A modern full-stack blogging platform with authentication, email verification, posts, search, comments, likes, bookmarks, and image uploads.",
-      technologies: ["React", "Django", "DRF", "PostgreSQL"],
-      github: "https://github.com/karib19/Blog-Project",
-      live: "https://blog-project-mu-one.vercel.app/"
-    },
-    {
-      title: "Learning Management System",
-      type: "Full Stack",
-      image: "Images/LMS.png",
-      alt: "Learning Management System project preview",
-      description:
-        "A learning management platform with role-based authentication, course management, enrollment, dashboards, and JWT authentication.",
-      technologies: ["React", "Django", "DRF", "JWT"],
-      github: "https://github.com/karib19/LMS_project",
-      live: "https://lms-rosy-alpha-76.vercel.app/"
-    },
-    {
-      title: "Task Manager",
-      type: "Frontend",
-      image: "Images/task_manager.png",
-      alt: "Task Manager project preview",
-      description:
-        "A simple task management application focused on creating, completing, and deleting tasks through a clean responsive interface.",
-      technologies: ["React", "Vite", "Tailwind CSS"],
-      github: "https://github.com/karib19/task_manager_app",
-      live: "https://karib19.github.io/task_manager_app/"
-    },
-    {
-      title: "Weather App",
-      type: "Frontend",
-      image: "Images/weather_app.png",
-      alt: "Weather App project preview",
-      description:
-        "A responsive weather application using a weather API to display current conditions, forecasts, search history, and location suggestions.",
-      technologies: ["React", "Weather API", "Axios"],
-      github: "https://github.com/karib19/weather_app-project",
-      live: "https://karib19.github.io/weather_app-project/"
-    },
-    {
-      title: "Spendly Expense Tracker",
-      type: "Full Stack",
-      image: "Images/spendly.png",
-      alt: "Spendly Expense Tracker project preview",
-      description:
-        "A full-stack personal finance application for tracking income and expenses, managing budgets, and visualizing financial activity through interactive reports and charts. Built with React, Django REST Framework, and PostgreSQL.",
-      technologies: [
-        "React",
-        "Vite",
-        "Tailwind CSS",
-        "Django REST Framework",
-        "PostgreSQL",
-        "JWT Authentication"
-      ],
-      github: "https://github.com/karib19/spendly",
-      live: "https://spendly-karib20.vercel.app/login"
-    }
-  ];
-
-  /* =========================================================
-     CREATE PROJECT CARD
-  ========================================================= */
-
-  const createProjectCard = (project, index) => {
-    const card = document.createElement("article");
-
-    card.className = "project-card";
-
-    const technologies = project.technologies
-      .map((technology) => `<span>${technology}</span>`)
-      .join("");
-
-    card.innerHTML = `
-      <div class="project-image">
-        <img
-          src="${project.image}"
-          alt="${project.alt}"
-          loading="lazy"
-        />
-      </div>
-
-      <div class="project-content">
-        <div class="project-top">
-          <div>
-            <p class="project-number">
-              ${String(index + 1).padStart(2, "0")}
-            </p>
-
-            <h3>${project.title}</h3>
-          </div>
-
-          <span class="project-type">
-            ${project.type}
-          </span>
-        </div>
-
-        <p class="project-description">
-          ${project.description}
-        </p>
-
-        <div class="project-tags">
-          ${technologies}
-        </div>
-
-        <div class="project-links">
-          <a
-            href="${project.github}"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <i class="fa-brands fa-github"></i>
-            Code
-          </a>
-
-          <a
-            href="${project.live}"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <i class="fa-solid fa-arrow-up-right-from-square"></i>
-            Live
-          </a>
-        </div>
-      </div>
-    `;
-
-    return card;
-  };
-
-    //  PROJECT COUNT
-
-  const projectCount = document.querySelector("[data-project-count]");
-
-  if (projectCount) {
-    projectCount.textContent = projects.length;
-  }
-
-    //  PROJECT SLIDER
-
-  const slider = document.querySelector(".projects-slider");
-  const viewport = document.querySelector(".projects-viewport");
-  const track = document.querySelector(".project-grid");
-
-  const prevBtn = document.querySelector(".slider-prev");
-  const nextBtn = document.querySelector(".slider-next");
-
-  const dotsContainer = document.querySelector(".slider-controls");
-
-  if (
-    slider &&
-    viewport &&
-    track &&
-    projects.length &&
-    prevBtn &&
-    nextBtn
-  ) {
-    let cardsPerView = window.innerWidth <= 640 ? 1 : 2;
-    let currentIndex = cardsPerView;
-    let autoSlideTimer;
-    let resizeTimer;
-    let isAnimating = false;
-    let allCards = [];
-
-    const getRealIndex = () => {
-      const index = currentIndex - cardsPerView;
-
-      return ((index % projects.length) + projects.length) % projects.length;
-    };
-
-    const getPageCount = () => {
-      return Math.ceil(projects.length / cardsPerView);
-    };
-
-    const updateDots = () => {
-      if (!dotsContainer) return;
-
-      const dots = Array.from(
-        dotsContainer.querySelectorAll(".slider-dot")
-      );
-
-      if (!dots.length) return;
-
-      const realIndex = getRealIndex();
-      const dotIndex = Math.floor(realIndex / cardsPerView);
-
-      dots.forEach((dot, index) => {
-        dot.classList.toggle("active", index === dotIndex);
-      });
-    };
-
-    const createDots = () => {
-      if (!dotsContainer) return;
-
-      dotsContainer.innerHTML = "";
-
-      for (let i = 0; i < getPageCount(); i++) {
-        const dot = document.createElement("button");
-
-        dot.type = "button";
-        dot.className = "slider-dot";
-        dot.setAttribute("aria-label", `Show project group ${i + 1}`);
-
-        dot.addEventListener("click", () => {
-          if (isAnimating) return;
-
-          currentIndex = cardsPerView + i * cardsPerView;
-
-          moveSlider(true);
-          restartAutoSlide();
-        });
-
-        dotsContainer.appendChild(dot);
-      }
-
-      updateDots();
-    };
-
-    const setCardWidths = () => {
-      const gap = cardsPerView === 1 ? 0 : 10;
-      const viewportWidth = viewport.clientWidth;
-
-      if (!viewportWidth) return;
-
-      const cardWidth =
-        cardsPerView === 1
-          ? viewportWidth
-          : (viewportWidth - gap) / 2;
-
-      allCards.forEach((card) => {
-        card.style.flexBasis = `${cardWidth}px`;
-      });
-
-      track.style.transition = "none";
-
-      const moveAmount = currentIndex * (cardWidth + gap);
-
-      track.style.transform = `translateX(-${moveAmount}px)`;
-
-      updateDots();
-    };
-
-    const moveSlider = (animate = true) => {
-      const gap = cardsPerView === 1 ? 0 : 10;
-      const cardWidth = allCards[0]?.getBoundingClientRect().width;
-
-      if (!cardWidth) {
-        isAnimating = false;
-        return;
-      }
-
-      const moveAmount = currentIndex * (cardWidth + gap);
-
-      track.style.transition = animate
-        ? "transform 0.55s cubic-bezier(.22,1,.36,1)"
-        : "none";
-
-      track.style.transform = `translateX(-${moveAmount}px)`;
-
-      updateDots();
-    };
-
-    const buildSlider = () => {
-      cardsPerView = window.innerWidth <= 640 ? 1 : 2;
-
-      track.innerHTML = "";
-
-      const originalCards = projects.map((project, index) =>
-        createProjectCard(project, index)
-      );
-
-      const lastClones = originalCards
-        .slice(-cardsPerView)
-        .map((card) => card.cloneNode(true));
-
-      const firstClones = originalCards
-        .slice(0, cardsPerView)
-        .map((card) => card.cloneNode(true));
-
-      lastClones.forEach((card) => track.appendChild(card));
-
-      originalCards.forEach((card) => track.appendChild(card));
-
-      firstClones.forEach((card) => track.appendChild(card));
-
-      allCards = Array.from(track.querySelectorAll(".project-card"));
-
-      currentIndex = cardsPerView;
-      isAnimating = false;
-
-      createDots();
-      setCardWidths();
-    };
-
-    const nextSlide = () => {
-      if (isAnimating) return;
-
-      isAnimating = true;
-      currentIndex++;
-
-      moveSlider(true);
-    };
-
-    const previousSlide = () => {
-      if (isAnimating) return;
-
-      isAnimating = true;
-      currentIndex--;
-
-      moveSlider(true);
-    };
-
-    track.addEventListener("transitionend", (event) => {
-      if (event.propertyName !== "transform") return;
-
-      if (currentIndex >= projects.length + cardsPerView) {
-        currentIndex = cardsPerView;
-        moveSlider(false);
-      }
-
-      if (currentIndex < cardsPerView) {
-        currentIndex = projects.length + cardsPerView - 1;
-        moveSlider(false);
-      }
-
-      isAnimating = false;
-      updateDots();
-    });
-
-    nextBtn.addEventListener("click", () => {
-      nextSlide();
-      restartAutoSlide();
-    });
-
-    prevBtn.addEventListener("click", () => {
-      previousSlide();
-      restartAutoSlide();
-    });
-
-    const startAutoSlide = () => {
-      clearInterval(autoSlideTimer);
-
-      autoSlideTimer = setInterval(() => {
-        nextSlide();
-      }, 3500);
-    };
-
-    const restartAutoSlide = () => {
-      clearInterval(autoSlideTimer);
-      startAutoSlide();
-    };
-
-    slider.addEventListener("mouseenter", () => {
-      clearInterval(autoSlideTimer);
-    });
-
-    slider.addEventListener("mouseleave", () => {
-      startAutoSlide();
-    });
-
-    slider.addEventListener("focusin", () => {
-      clearInterval(autoSlideTimer);
-    });
-
-    slider.addEventListener("focusout", () => {
-      startAutoSlide();
-    });
-
-    window.addEventListener("resize", () => {
-      clearTimeout(resizeTimer);
-
-      resizeTimer = setTimeout(() => {
-        const newCardsPerView = window.innerWidth <= 640 ? 1 : 2;
-
-        if (newCardsPerView !== cardsPerView) {
-          buildSlider();
-        } else {
-          setCardWidths();
-        }
-      }, 200);
-    });
-
-    buildSlider();
-    startAutoSlide();
-  }
-
-  // SCROLL REVEAL
-
+  /* ========================================================================
+     9. SCROLL REVEAL
+     ======================================================================== */
   const revealElements = document.querySelectorAll(".reveal");
 
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(
+  if ("IntersectionObserver" in window && revealElements.length) {
+    const revealObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.classList.add("visible");
-            observer.unobserve(entry.target);
+            revealObserver.unobserve(entry.target);
           }
         });
       },
-      {
-        threshold: 0.12
-      }
+      { threshold: 0.1 }
     );
 
-    revealElements.forEach((element) => {
-      observer.observe(element);
-    });
+    revealElements.forEach((el) => revealObserver.observe(el));
   } else {
-    revealElements.forEach((element) => {
-      element.classList.add("visible");
-    });
+    revealElements.forEach((el) => el.classList.add("visible"));
   }
 
-
-    //  FOOTER YEAR
-
-
-  const yearElement = document.getElementById("year");
-
-  if (yearElement) {
-    yearElement.textContent = new Date().getFullYear();
+  /* ========================================================================
+     10. FOOTER YEAR
+     ======================================================================== */
+  const yearEl = document.getElementById("year");
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
   }
 });
